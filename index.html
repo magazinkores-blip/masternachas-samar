@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мастер на час в Самаре | Сантехник, электрик, сборка мебели | от 500₽</title>
+    <meta name="description" content="Мастер на час в Самаре. Сантехник, электрик, сборка мебели. Цены от 500₽. Гарантия 14 дней. Выезд и осмотр бесплатно. 8 (923) 138-47-98">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Segoe UI',system-ui,sans-serif;color:#1e293b;background:#f8fafc}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        .header{background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);box-shadow:0 1px 3px rgba(0,0,0,0.1);padding:16px 0;position:sticky;top:0;z-index:100}
+        .header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+        .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#2563eb;text-decoration:none;cursor:pointer}
+        .logo-icon{width:38px;height:38px;background:#2563eb;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+        .city-badge{background:#f59e0b;color:#fff;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-left:4px}
+        .nav{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
+        .nav a{text-decoration:none;color:#475569;font-weight:500;font-size:14px;transition:color 0.3s}
+        .nav a:hover{color:#2563eb}
+        .phone{color:#2563eb;font-weight:600;text-decoration:none;font-size:16px}
+        .btn{padding:10px 20px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.3s ease;text-decoration:none;display:inline-block}
+        .btn-primary{background:#2563eb;color:#fff}
+        .btn-primary:hover{background:#1d4ed8}
+        .btn-warning{background:#f59e0b;color:#fff}
+        .btn-warning:hover{background:#d97706}
+        .btn-outline{background:transparent;border:2px solid #2563eb;color:#2563eb}
+        .btn-outline:hover{background:#2563eb;color:#fff}
+        .btn-white{background:transparent;border:1px solid #cbd5e1;color:#475569}
+        .btn-white:hover{background:#f1f5f9}
+        .btn-sm{padding:6px 12px;font-size:12px}
+        .hero{background:linear-gradient(135deg,rgba(0,0,0,0.65) 0%,rgba(0,0,0,0.3) 100%),url('https://img.freepik.com/premium-vector/construction-tools-repair-wooden-background_514879-417.jpg?semt=ais_hybrid&w=740') center/cover no-repeat;color:#fff;padding:100px 0 80px;text-align:center}
+        .hero h1{font-size:48px;margin-bottom:16px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,0.5)}
+        .hero span{color:#fbbf24}
+        .hero p{font-size:18px;opacity:0.95;margin-bottom:32px;text-shadow:0 1px 5px rgba(0,0,0,0.5)}
+        .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+        .hero-btns .btn{padding:14px 28px;font-size:16px}
+        .stats{display:flex;justify-content:center;gap:60px;margin-top:60px;flex-wrap:wrap}
+        .stat-number{font-size:40px;font-weight:800;color:#fbbf24;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+        .stat-label{font-size:14px;opacity:0.9}
+        /* Тонкая полоска с бесплатным выездом */
+        .free-badge{text-align:center;padding:8px 0;font-size:13px;color:#64748b;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+        .free-badge span{color:#10b981;font-weight:600}
+        .section{padding:70px 0}
+        .section-title{text-align:center;font-size:32px;font-weight:700;margin-bottom:12px}
+        .section-subtitle{text-align:center;color:#64748b;margin-bottom:40px;font-size:16px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+        .card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 1px 3px rgba(0,0,0,0.06);border:1px solid #f1f5f9;transition:all 0.3s ease;cursor:pointer}
+        .card:hover{box-shadow:0 10px 25px rgba(0,0,0,0.1);transform:translateY(-3px)}
+        .card.selected{border:2px solid #2563eb;background:#f0f7ff}
+        .card-icon{font-size:36px;margin-bottom:16px}
+        .card h3{font-size:18px;margin-bottom:8px}
+        .card p{color:#64748b;font-size:14px;margin-bottom:12px}
+        .price-range{font-size:16px;font-weight:600;color:#2563eb;margin-top:8px}
+        .guarantee{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:16px;padding:24px;text-align:center;color:#166534;margin-bottom:32px}
+        .form-box{background:#fff;border-radius:20px;padding:32px;box-shadow:0 1px 3px rgba(0,0,0,0.06);border:1px solid #f1f5f9;max-width:560px;margin:0 auto}
+        .form-group{margin-bottom:18px}
+        .form-group label{display:block;margin-bottom:6px;font-weight:600;font-size:14px;color:#334155}
+        .form-input{width:100%;padding:12px 14px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;transition:border-color 0.3s}
+        .form-input:focus{outline:none;border-color:#2563eb}
+        textarea.form-input{min-height:90px;resize:vertical}
+        .price-slider-container{margin:10px 0}
+        .price-slider{width:100%;accent-color:#2563eb}
+        .price-display{display:flex;justify-content:space-between;font-size:14px;color:#64748b;margin-top:6px}
+        .price-selected{text-align:center;font-size:24px;font-weight:700;color:#2563eb;margin:10px 0}
+        /* Стили для FAQ */
+        .faq-list{max-width:800px;margin:0 auto}
+        .faq-item{background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:12px;overflow:hidden;transition:all 0.3s ease}
+        .faq-item:hover{border-color:#cbd5e1}
+        .faq-question{padding:18px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:#1e293b;user-select:none}
+        .faq-question::after{content:'+';font-size:20px;color:#2563eb;transition:transform 0.3s ease}
+        .faq-item.open .faq-question::after{content:'−';transform:rotate(180deg)}
+        .faq-answer{padding:0 24px;max-height:0;overflow:hidden;transition:max-height 0.4s ease, padding 0.4s ease;color:#64748b;line-height:1.6}
+        .faq-item.open .faq-answer{padding:0 24px 18px;max-height:300px}
+        /* Стили для "Как мы работаем" */
+        .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+        .step-card{background:#fff;border-radius:16px;padding:28px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.06);border:1px solid #f1f5f9;position:relative}
+        .step-number{width:40px;height:40px;background:#2563eb;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;margin:0 auto 16px}
+        .step-card h3{margin-bottom:8px;font-size:16px;color:#1e293b}
+        .step-card p{color:#64748b;font-size:13px}
+        /* Надпись в подвале */
+        .footer-free-note{font-size:12px;color:#94a3b8;margin-top:10px;opacity:0.8}
+        .modal{display:flex;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:999;justify-content:center;align-items:center;padding:20px;opacity:0;visibility:hidden;transition:0.3s}
+        .modal.show{opacity:1;visibility:visible}
+        .modal-box{background:#fff;border-radius:20px;padding:32px;max-width:480px;width:100%;position:relative;text-align:center;max-height:85vh;overflow-y:auto}
+        .modal-close{position:absolute;top:12px;right:16px;font-size:22px;cursor:pointer;border:none;background:none;color:#94a3b8}
+        .modal-close:hover{color:#333}
+        .footer{background:#1e293b;color:#fff;padding:32px 0;text-align:center}
+        .footer a{color:#94a3b8;text-decoration:none}
+        .footer a:hover{color:#fff}
+        .admin-panel{display:flex;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:998;justify-content:center;align-items:center;padding:20px;opacity:0;visibility:hidden;transition:0.3s}
+        .admin-panel.show{opacity:1;visibility:visible}
+        .admin-box{background:#fff;border-radius:20px;width:100%;max-width:1200px;max-height:85vh;overflow-y:auto;display:flex;flex-direction:column}
+        .admin-header{padding:24px 28px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;position:sticky;top:0;background:#fff;z-index:10;border-radius:20px 20px 0 0}
+        .admin-header h2{margin:0;font-size:20px}
+        .admin-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+        .search-input{padding:8px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:13px;width:200px}
+        .filter-select{padding:8px 12px;border:2px solid #e2e8f0;border-radius:8px;font-size:13px}
+        .admin-body{padding:24px 28px;display:flex;flex-direction:column;gap:20px}
+        .admin-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+        .admin-tab{padding:8px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;background:#f1f5f9;color:#475569}
+        .admin-tab.active{background:#2563eb;color:#fff}
+        .tab-content{display:none}
+        .tab-content.active{display:block}
+        .order-card-admin{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;transition:all 0.2s ease;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+        .order-card-admin:hover{border-color:#cbd5e1;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+        .order-id{font-weight:700;color:#2563eb;font-size:16px;min-width:80px}
+        .order-meta{flex:1;min-width:200px;display:flex;flex-wrap:wrap;gap:16px}
+        .order-meta-item{display:flex;flex-direction:column;font-size:13px}
+        .order-meta-item strong{font-size:11px;text-transform:uppercase;color:#94a3b8;margin-bottom:2px}
+        .order-status-badge{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+        .status-new{background:#dbeafe;color:#1e40af}
+        .status-progress{background:#fef3c7;color:#92400e}
+        .status-done{background:#d1fae5;color:#065f46}
+        .order-actions{display:flex;gap:8px;flex-wrap:wrap}
+        .btn-xs{padding:4px 10px;font-size:11px;border-radius:6px;border:none;cursor:pointer;font-weight:600}
+        .notif{position:fixed;top:20px;right:20px;background:#2563eb;color:#fff;padding:14px 20px;border-radius:12px;z-index:1000;opacity:0;visibility:hidden;transition:0.3s}
+        .notif.show{opacity:1;visibility:visible}
+        .user-badge{display:flex;align-items:center;gap:8px;background:#f0f7ff;padding:6px 14px;border-radius:20px;font-size:13px;color:#2563eb}
+        .avatar-sm{width:28px;height:28px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+        .editor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+        .editor-card{background:#f8fafc;border-radius:12px;padding:20px;border:1px solid #e2e8f0}
+        .editor-card h3{margin-bottom:12px;font-size:16px;color:#1e293b}
+        @media(max-width:768px){.nav{display:none}.hero h1{font-size:32px}.stats{gap:24px}.stat-number{font-size:28px}}
+    </style>
+</head>
+<body>
+    <!-- Тонкая полоска под шапкой -->
+    <div class="free-badge">💰 <span>Выезд и осмотр — БЕСПЛАТНО!</span> Вы платите только за работу.</div>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo" onclick="location.reload()"><div class="logo-icon">🔧</div><span id="siteName">МастерНаЧас</span><span class="city-badge" id="siteCity">САМАРА</span></a>
+            <nav><ul class="nav" id="main-nav"><li><a href="#services">Услуги</a></li><li><a href="#how-we-work">Как работаем</a></li><li><a href="#order">Заказать</a></li><li><a href="#faq">FAQ</a></li><li><a href="#reviews">Отзывы</a></li></ul></nav>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <a href="tel:89231384798" class="phone" id="sitePhone">📞 8 (923) 138-47-98</a>
+                <div id="auth-area"><button class="btn btn-white" onclick="openLoginModal()">🔑 Войти</button></div>
+                <button class="btn btn-white btn-sm" onclick="directAdmin()">⚙</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1><span id="heroTitle">Мастер на час в Самаре</span><br><span id="heroSubtitle">цена зависит от сложности</span></h1>
+            <p id="heroDesc">Сантехник • Электрик • Сборка мебели • Мелкий ремонт</p>
+            <div class="hero-btns">
+                <a href="#order" class="btn btn-warning">🚀 Вызвать мастера</a>
+                <a href="#services" class="btn btn-outline" style="color:#fff;border-color:#fff">Смотреть услуги</a>
+            </div>
+            <div class="stats">
+                <div><div class="stat-number" id="stat1">от 500₽</div><div class="stat-label">Мелкая работа</div></div>
+                <div><div class="stat-number">14 дней</div><div class="stat-label">Гарантия</div></div>
+                <div><div class="stat-number" id="stat2">Самара</div><div class="stat-label">и область</div></div>
+                <div><div class="stat-number">30 мин</div><div class="stat-label">Подача</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services"><div class="container"><h2 class="section-title">Наши услуги</h2><p class="section-subtitle">Выберите услугу — цена зависит от сложности работы</p><div class="guarantee">🛡️ <strong>Гарантия 14 дней!</strong> — возникнут проблемы? Исправим бесплатно!</div><div class="grid" id="sg"></div></div></section>
+
+    <section class="section" id="how-we-work"><div class="container"><h2 class="section-title">Как мы работаем</h2><p class="section-subtitle">4 простых шага до решения вашей проблемы</p>
+    <div class="steps-grid">
+        <div class="step-card"><div class="step-number">1</div><h3>Вы оставляете заявку</h3><p>Заполните форму на сайте или позвоните по телефону. Это займёт всего минуту.</p></div>
+        <div class="step-card"><div class="step-number">2</div><h3>Мы связываемся с вами</h3><p>Наш менеджер уточнит детали, сложность работы и назовёт точную стоимость.</p></div>
+        <div class="step-card"><div class="step-number">3</div><h3>Мастер выезжает к вам</h3><p>В удобное для вас время. Приедет со всем необходимым инструментом.<br><small style="color:#10b981;font-weight:600">Выезд бесплатный!</small></p></div>
+        <div class="step-card"><div class="step-number">4</div><h3>Вы оплачиваете работу</h3><p>Только после того, как проверите качество. Действует гарантия 14 дней.</p></div>
+    </div></div></section>
+
+    <section class="section" id="order"><div class="container"><h2 class="section-title">Оформить заявку</h2><p class="section-subtitle">Услуга: <strong id="ssn" style="color:#2563eb">не выбрана</strong></p>
+    <div class="form-box">
+        <div id="price-estimate" style="background:#f0f7ff;border-radius:12px;padding:16px;text-align:center;margin-bottom:20px;display:none">
+            <span style="color:#64748b">Примерная стоимость:</span>
+            <div class="price-selected" id="estimated-price">0 ₽</div>
+        </div>
+        <form id="of">
+            <div class="form-group"><label>Тип услуги</label><select class="form-input" id="srv" required><option value="">Выберите</option><option value="plumber">Сантехник</option><option value="electrician">Электрик</option><option value="handyman">Разнорабочий</option><option value="assembler">Сборщик мебели</option></select></div>
+            <div class="form-group"><label>Сложность работы</label>
+                <select class="form-input" id="complexity" required>
+                    <option value="">Выберите сложность</option>
+                    <option value="simple">Простая (мелкий ремонт, замена прокладки)</option>
+                    <option value="medium">Средняя (замена розетки, сборка стула)</option>
+                    <option value="hard">Сложная (замена труб, сборка кухни)</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Ваша оценка стоимости (₽)</label>
+                <div class="price-slider-container">
+                    <input type="range" class="price-slider" id="priceSlider" min="500" max="10000" value="2000" step="100">
+                    <div class="price-display"><span>500 ₽</span><span>10 000 ₽</span></div>
+                    <div class="price-selected" id="priceValue">2 000 ₽</div>
+                </div>
+            </div>
+            <div class="form-group"><label>Имя</label><input class="form-input" id="nm" placeholder="Иван Иванов" required></div>
+            <div class="form-group"><label>Телефон</label><input class="form-input" id="phn" placeholder="+7 (923) 123-45-67" required></div>
+            <div class="form-group"><label>Адрес</label><input class="form-input" id="ad" placeholder="ул. Примерная, д. 10" required></div>
+            <div class="form-group"><label>Дата</label><input type="date" class="form-input" id="dt" required></div>
+            <div class="form-group"><label>Время</label><select class="form-input" id="tm"><option value="morning">Утро (9:00-12:00)</option><option value="afternoon">День (12:00-17:00)</option><option value="evening">Вечер (17:00-22:00)</option></select></div>
+            <div class="form-group"><label>Описание</label><textarea class="form-input" id="ds" placeholder="Опишите проблему..."></textarea></div>
+            <div class="form-group"><label style="color:#334155"><input type="checkbox" id="ur"> Срочный вызов (+20%)</label></div>
+            <!-- Надпись в форме -->
+            <p style="font-size:12px;color:#10b981;text-align:center;margin-bottom:16px;font-weight:500">✅ Выезд мастера и осмотр — бесплатно!</p>
+            <button type="submit" class="btn btn-primary" style="width:100%">📝 Отправить заявку</button>
+        </form>
+    </div></div></section>
+
+    <section class="section" id="faq"><div class="container"><h2 class="section-title">Часто задаваемые вопросы</h2><p class="section-subtitle">Ответы на популярные вопросы наших клиентов</p>
+    <div class="faq-list">
+        <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Какие услуги вы предоставляете?</div><div class="faq-answer">Мы предлагаем услуги сантехника, электрика, разнорабочего и сборщика мебели. От мелкого ремонта до сложных работ — всё делаем качественно и с гарантией 14 дней.</div></div>
+        <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Сколько стоит выезд мастера?</div><div class="faq-answer"><strong style="color:#10b981">Выезд и осмотр — полностью бесплатно!</strong> Вы платите только за выполненную работу. Никаких скрытых платежей.</div></div>
+        <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Как быстро приедет мастер?</div><div class="faq-answer">Среднее время подачи мастера — 30 минут по Самаре. Точное время зависит от района и загруженности, но мы стараемся приезжать максимально быстро.</div></div>
+        <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Какая гарантия на работы?</div><div class="faq-answer">Мы даём гарантию 14 дней на все виды работ. Если в течение этого срока возникнут проблемы — приедем и исправим бесплатно.</div></div>
+        <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Как формируется цена?</div><div class="faq-answer">Цена зависит от сложности работы. Вы сами выбираете сложность и примерную стоимость через удобный слайдер при оформлении заявки. Точную цену назовёт менеджер после уточнения деталей.</div></div>
+        <div class="faq-item"><div class="faq-question" onclick="this.parentElement.classList.toggle('open')">Работаете ли вы в выходные?</div><div class="faq-answer">Да, мы работаем ежедневно с 9:00 до 22:00, включая выходные и праздничные дни.</div></div>
+    </div></div></section>
+
+    <section class="section" id="reviews"><div class="container"><h2 class="section-title">Отзывы</h2><div class="grid"><div class="card" style="cursor:default"><strong>Анна Петрова</strong> ⭐⭐⭐⭐⭐<p>"Сантехник в Самаре. Сама выбрала цену 1500₽ за замену крана!"</p></div><div class="card" style="cursor:default"><strong>Сергей Иванов</strong> ⭐⭐⭐⭐⭐<p>"Собрали стул за 800₽. Быстро и качественно!"</p></div><div class="card" style="cursor:default"><strong>Мария Сидорова</strong> ⭐⭐⭐⭐<p>"Электрик за 1200₽. Отлично!"</p></div></div></div></section>
+
+    <footer class="footer"><div class="container"><p style="font-weight:600;margin-bottom:8px">🔧 <span id="footerName">МастерНаЧас Самара</span></p><p>📞 <a href="tel:89231384798" id="footerPhone">8 (923) 138-47-98</a> | 📧 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=infomasternachas@gmail.com" target="_blank">infomasternachas@gmail.com</a></p>
+    <!-- Надпись в подвале -->
+    <p class="footer-free-note">💡 Выезд и осмотр — всегда бесплатно. Вы платите только за работу.</p>
+    <p style="color:#94a3b8;margin-top:8px;font-size:12px">© 2024 МастерНаЧас. Самара и область.</p></div></footer>
+
+    <div class="modal" id="sm"><div class="modal-box"><button class="modal-close" onclick="closeModal('sm')">✕</button><div style="font-size:48px;margin-bottom:12px">✅</div><h2>Заявка отправлена!</h2><p>Номер: <strong id="onum" style="color:#2563eb"></strong></p><p style="color:#64748b;margin-top:8px">Ожидайте звонка мастера</p><button class="btn btn-primary" onclick="closeModal('sm')" style="margin-top:16px">Хорошо</button></div></div>
+
+    <div class="modal" id="lm"><div class="modal-box"><button class="modal-close" onclick="closeModal('lm')">✕</button><h2 id="ltitle">Вход в аккаунт</h2><div id="lf"><div class="form-group"><label>Логин</label><input class="form-input" id="luser"></div><div class="form-group"><label>Пароль</label><input type="password" class="form-input" id="lpass"></div><button class="btn btn-primary" onclick="doLogin()" style="width:100%">Войти</button><p style="margin-top:12px;color:#64748b">Нет аккаунта? <a href="#" onclick="showReg()" style="color:#2563eb">Зарегистрироваться</a></p></div><div id="rf" style="display:none"><div class="form-group"><label>Логин *</label><input class="form-input" id="ruser"></div><div class="form-group"><label>Имя *</label><input class="form-input" id="rname"></div><div class="form-group"><label>Фамилия *</label><input class="form-input" id="rsurname"></div><div class="form-group"><label>Возраст *</label><input class="form-input" id="rage" type="number" min="16"></div><div class="form-group"><label>Телефон *</label><input class="form-input" id="rphone"></div><div class="form-group"><label>Пароль *</label><input type="password" class="form-input" id="rpass"></div><div class="form-group"><label>Повторите пароль *</label><input type="password" class="form-input" id="rpass2"></div><button class="btn btn-primary" onclick="doReg()" style="width:100%">Зарегистрироваться</button><p style="margin-top:12px;color:#64748b">Уже есть аккаунт? <a href="#" onclick="showLog()" style="color:#2563eb">Войти</a></p></div><p id="lerr" style="color:#ef4444;margin-top:10px;display:none;font-size:13px"></p></div></div>
+
+    <div class="modal" id="profile-modal"><div class="modal-box"><button class="modal-close" onclick="closeModal('profile-modal')">✕</button><div style="width:70px;height:70px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;margin:0 auto 16px" id="profile-avatar"></div><h2 id="profile-name"></h2><p style="color:#64748b;margin-bottom:16px" id="profile-role"></p><div style="text-align:left;background:#f8fafc;border-radius:12px;padding:16px" id="profile-content"></div><button class="btn btn-primary" onclick="closeModal('profile-modal')" style="margin-top:16px">Закрыть</button></div></div>
+
+    <div class="admin-panel" id="ap"><div class="admin-box"><div class="admin-header"><h2>📋 Панель управления</h2><div class="admin-toolbar"><button class="btn btn-white btn-sm" onclick="closeAdmin()" style="background:#ef4444;color:#fff;border:none;margin-left:auto">🚪 Выйти</button></div></div><div class="admin-body">
+        <div class="admin-tabs"><button class="admin-tab active" onclick="switchTab('orders')">📋 Заказы</button><button class="admin-tab" onclick="switchTab('editor')">🎨 Редактор сайта</button></div>
+        <div class="tab-content active" id="tab-orders">
+            <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap"><input class="search-input" placeholder="🔍 Поиск..." id="searchOrder"><select class="filter-select" id="filterStatus"><option value="all">Все</option><option value="new">Новые</option><option value="progress">В работе</option><option value="done">Выполненные</option></select><button class="btn btn-primary btn-sm" onclick="refreshOrders()">🔄</button><button class="btn btn-white btn-sm" onclick="clearOrders()">🗑️</button><button class="btn btn-white btn-sm" onclick="exportOrders()">📥 CSV</button></div>
+            <div id="oc"></div>
+        </div>
+        <div class="tab-content" id="tab-editor">
+            <div class="editor-grid">
+                <div class="editor-card"><h3>🏷️ Название сайта</h3><div class="form-group"><label>Название</label><input class="form-input" id="editSiteName" value="МастерНаЧас"></div><div class="form-group"><label>Город</label><input class="form-input" id="editCity" value="САМАРА"></div><div class="form-group"><label>Телефон</label><input class="form-input" id="editPhone" value="8 (923) 138-47-98"></div></div>
+                <div class="editor-card"><h3>📝 Главный экран</h3><div class="form-group"><label>Заголовок</label><input class="form-input" id="editHeroTitle" value="Мастер на час в Самаре"></div><div class="form-group"><label>Подзаголовок</label><input class="form-input" id="editHeroSub" value="цена зависит от сложности"></div><div class="form-group"><label>Описание</label><input class="form-input" id="editHeroDesc" value="Сантехник • Электрик • Сборка мебели • Мелкий ремонт"></div></div>
+                <div class="editor-card"><h3>💰 Цены на услуги</h3><div class="form-group"><label>Сантехник (простая)</label><input class="form-input" id="editPlumberSimple" value="500-1500"></div><div class="form-group"><label>Электрик (простая)</label><input class="form-input" id="editElectricSimple" value="500-1200"></div></div>
+            </div>
+            <button class="btn btn-primary" onclick="saveSettings()" style="margin-top:16px">💾 Сохранить изменения</button>
+            <button class="btn btn-warning" onclick="applySettings()" style="margin-top:16px;margin-left:8px">🔄 Применить на сайте</button>
+        </div>
+    </div></div></div>
+
+    <div class="notif" id="notif"></div>
+
+    <script>
+        (function(){
+            let users=JSON.parse(localStorage.getItem('users')||'[]');
+            if(!users.find(u=>u.username==='admin1')){users.push({id:1,username:'admin1',password:'maks10102011',name:'Максим',surname:'Олейников',age:14,phone:'8 (923) 138-47-98',role:'admin',createdAt:new Date().toLocaleString('ru-RU')});}
+            if(!users.find(u=>u.username==='developer')){users.push({id:2,username:'developer',password:'maks10102011',name:'Разработчик',surname:'',age:0,phone:'',role:'admin',createdAt:new Date().toLocaleString('ru-RU')});}
+            localStorage.setItem('users',JSON.stringify(users));
+        })();
+
+        let siteSettings=JSON.parse(localStorage.getItem('siteSettings')||'{}');
+        function getSetting(key,def){return siteSettings[key]||def}
+        function setSetting(key,val){siteSettings[key]=val;localStorage.setItem('siteSettings',JSON.stringify(siteSettings))}
+
+        function applySettingsToPage(){
+            document.getElementById('siteName').textContent=getSetting('siteName','МастерНаЧас');
+            document.getElementById('siteCity').textContent=getSetting('city','САМАРА');
+            document.getElementById('sitePhone').textContent='📞 '+getSetting('phone','8 (923) 138-47-98');
+            document.getElementById('heroTitle').textContent=getSetting('heroTitle','Мастер на час в Самаре');
+            document.getElementById('heroSubtitle').textContent=getSetting('heroSub','цена зависит от сложности');
+            document.getElementById('heroDesc').textContent=getSetting('heroDesc','Сантехник • Электрик • Сборка мебели • Мелкий ремонт');
+            document.getElementById('stat1').textContent='от '+getSetting('minPrice','500')+'₽';
+            document.getElementById('stat2').textContent=getSetting('city','Самара');
+            document.getElementById('footerName').textContent=getSetting('siteName','МастерНаЧас')+' '+getSetting('city','Самара');
+            document.getElementById('footerPhone').textContent=getSetting('phone','8 (923) 138-47-98');
+            document.title=getSetting('siteName','МастерНаЧас')+' | '+getSetting('heroTitle','Мастер на час в Самаре');
+        }
+        applySettingsToPage();
+
+        const services=[
+            {id:'plumber',icon:'🔧',title:'Сантехник',prices:{simple:getSetting('plumberSimple','500-1500'),medium:'1500-4000',hard:'4000-8000'},desc:'Замена прокладок, ремонт кранов, установка сантехники, замена труб'},
+            {id:'electrician',icon:'⚡',title:'Электрик',prices:{simple:getSetting('electricSimple','500-1200'),medium:'1200-3500',hard:'3500-7000'},desc:'Замена розеток, ремонт проводки, установка светильников'},
+            {id:'handyman',icon:'🔨',title:'Разнорабочий',prices:{simple:'500-1000',medium:'1000-3000',hard:'3000-6000'},desc:'Мелкий ремонт, навеска полок, сборка мебели'},
+            {id:'assembler',icon:'🪑',title:'Сборщик мебели',prices:{simple:'500-1500',medium:'1500-4000',hard:'4000-8000'},desc:'Сборка стульев, шкафов, кухонь, детских комнат'}
+        ];
+        let currentUser=JSON.parse(localStorage.getItem('cu')||'null');
+        const ADMIN_PASS='maks10102011';
+        updateUI();
+
+        function renderServices(){document.getElementById('sg').innerHTML=services.map(s=>`<div class="card" data-id="${s.id}" onclick="selectService('${s.id}')"><div class="card-icon">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="price-range">${s.prices.simple} – ${s.prices.hard} ₽</div></div>`).join('')}
+        function selectService(id){document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));const c=document.querySelector(`[data-id="${id}"]`);if(c)c.classList.add('selected');const s=services.find(s=>s.id===id);document.getElementById('ssn').textContent=s?s.title:'не выбрана';document.getElementById('srv').value=id;updatePriceEstimate()}
+        document.getElementById('srv').addEventListener('change',function(){selectService(this.value)});
+        document.getElementById('complexity').addEventListener('change',updatePriceEstimate);
+        document.getElementById('priceSlider').addEventListener('input',function(){document.getElementById('priceValue').textContent=Number(this.value).toLocaleString()+' ₽'});
+
+        function updatePriceEstimate(){const srv=document.getElementById('srv').value;const comp=document.getElementById('complexity').value;const est=document.getElementById('price-estimate');if(srv&&comp){const s=services.find(s=>s.id===srv);est.style.display='block';document.getElementById('estimated-price').textContent=s.prices[comp]+' ₽'}else{est.style.display='none'}}
+
+        const today=new Date();const d=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');document.getElementById('dt').min=d;document.getElementById('dt').value=d;
+
+        document.getElementById('of').addEventListener('submit',function(e){e.preventDefault();const price=document.getElementById('priceSlider').value;const o={service:document.getElementById('srv').value,complexity:document.getElementById('complexity').value,price:parseInt(price),name:document.getElementById('nm').value,phone:document.getElementById('phn').value,address:document.getElementById('ad').value,date:document.getElementById('dt').value,time:document.getElementById('tm').value,desc:document.getElementById('ds').value,urgent:document.getElementById('ur').checked,id:Date.now(),num:'#'+Math.floor(10000+Math.random()*90000),status:'new',ts:new Date().toLocaleString('ru-RU')};const orders=JSON.parse(localStorage.getItem('mo')||'[]');orders.push(o);localStorage.setItem('mo',JSON.stringify(orders));document.getElementById('onum').textContent=o.num;openModal('sm');this.reset();document.getElementById('ssn').textContent='не выбрана';document.getElementById('price-estimate').style.display='none';document.getElementById('priceValue').textContent='2 000 ₽';document.getElementById('priceSlider').value=2000;document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));document.getElementById('dt').value=d;showNotif('✅ Заявка '+o.num+' на '+o.price+'₽ отправлена!')});
+        document.getElementById('phn').addEventListener('input',mask);document.getElementById('rphone').addEventListener('input',mask);
+        function mask(){let v=this.value.replace(/\D/g,'');if(v.length>11)v=v.substring(0,11);let f='+7';if(v.length>1)f+=' ('+v.substring(1,4);if(v.length>=4)f+=') '+v.substring(4,7);if(v.length>=7)f+='-'+v.substring(7,9);if(v.length>=9)f+='-'+v.substring(9,11);this.value=f}
+        function showNotif(m){const n=document.getElementById('notif');n.textContent=m;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2500)}
+        function openModal(id){document.getElementById(id).classList.add('show')}
+        function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+        function directAdmin(){const p=prompt('Пароль администратора:');if(p===ADMIN_PASS){document.getElementById('ap').classList.add('show');refreshOrders()}else if(p)alert('Неверный пароль')}
+        function closeAdmin(){document.getElementById('ap').classList.remove('show')}
+
+        function openLoginModal(){openModal('lm');showLog();document.getElementById('lerr').style.display='none'}
+        function showLog(){document.getElementById('ltitle').textContent='Вход';document.getElementById('lf').style.display='block';document.getElementById('rf').style.display='none'}
+        function showReg(){document.getElementById('ltitle').textContent='Регистрация';document.getElementById('lf').style.display='none';document.getElementById('rf').style.display='block'}
+        function doLogin(){const u=document.getElementById('luser').value.trim();const p=document.getElementById('lpass').value;const users=JSON.parse(localStorage.getItem('users')||'[]');const user=users.find(x=>x.username===u&&x.password===p);if(user){currentUser=user;localStorage.setItem('cu',JSON.stringify(user));updateUI();closeModal('lm');showNotif('✅ Добро пожаловать, '+user.name+'!')}else{const err=document.getElementById('lerr');err.textContent='Неверный логин или пароль';err.style.display='block'}}
+        function doReg(){const u=document.getElementById('ruser').value.trim();const n=document.getElementById('rname').value.trim();const sn=document.getElementById('rsurname').value.trim();const a=document.getElementById('rage').value;const ph=document.getElementById('rphone').value.trim();const p=document.getElementById('rpass').value;const p2=document.getElementById('rpass2').value;const err=document.getElementById('lerr');if(!u||!n||!sn||!a||!ph||!p){err.textContent='Все поля обязательны!';err.style.display='block';return}if(p!==p2){err.textContent='Пароли не совпадают';err.style.display='block';return}if(p.length<4){err.textContent='Минимум 4 символа';err.style.display='block';return}const users=JSON.parse(localStorage.getItem('users')||'[]');if(users.find(x=>x.username===u)){err.textContent='Логин занят';err.style.display='block';return}const nu={id:Date.now(),username:u,password:p,name:n,surname:sn,age:a,phone:ph,role:'user',createdAt:new Date().toLocaleString('ru-RU')};users.push(nu);localStorage.setItem('users',JSON.stringify(users));currentUser=nu;localStorage.setItem('cu',JSON.stringify(nu));updateUI();closeModal('lm');showNotif('✅ Регистрация успешна!')}
+        function logout(){currentUser=null;localStorage.removeItem('cu');updateUI();closeAdmin();showNotif('👋 Вы вышли')}
+        function updateUI(){const area=document.getElementById('auth-area');const nav=document.getElementById('main-nav');if(currentUser){area.innerHTML=`<div class="user-badge"><div class="avatar-sm">${currentUser.name.charAt(0).toUpperCase()}</div><span>${currentUser.name}</span><button class="btn btn-white btn-sm" onclick="logout()">Выйти</button></div>`;if(!nav.querySelector('.plink')){const li=document.createElement('li');li.innerHTML='<a href="#" class="plink" onclick="showProfile()" style="color:#2563eb!important">👤 Профиль</a>';nav.appendChild(li)}if(currentUser.role==='admin'&&!nav.querySelector('.alink')){const li=document.createElement('li');li.innerHTML='<a href="#" class="alink" onclick="openAdmin()" style="background:#f59e0b;color:#000!important;padding:4px 10px;border-radius:12px;font-size:12px">⚙ Админ</a>';nav.appendChild(li)}}else{area.innerHTML='<button class="btn btn-white" onclick="openLoginModal()">🔑 Войти</button>';const pl=nav.querySelector('.plink');if(pl)pl.parentElement.remove();const al=nav.querySelector('.alink');if(al)al.parentElement.remove()}}
+        function showProfile(){if(!currentUser)return;document.getElementById('profile-avatar').textContent=currentUser.name.charAt(0).toUpperCase();document.getElementById('profile-name').textContent=currentUser.name+' '+currentUser.surname;document.getElementById('profile-role').textContent=currentUser.role==='admin'?'Администратор':'Клиент';document.getElementById('profile-content').innerHTML=`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0"><span style="color:#64748b">Логин</span><span>${currentUser.username}</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0"><span style="color:#64748b">Имя</span><span>${currentUser.name}</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0"><span style="color:#64748b">Фамилия</span><span>${currentUser.surname}</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0"><span style="color:#64748b">Возраст</span><span>${currentUser.age} лет</span></div><div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0"><span style="color:#64748b">Телефон</span><span>${currentUser.phone}</span></div><div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:#64748b">Дата регистрации</span><span>${currentUser.createdAt||'—'}</span></div>`;openModal('profile-modal')}
+        function openAdmin(){if(!currentUser||currentUser.role!=='admin'){directAdmin();return}document.getElementById('ap').classList.add('show');refreshOrders();loadEditorSettings()}
+
+        function switchTab(tab){document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));event.target.classList.add('active');document.getElementById('tab-'+tab).classList.add('active');if(tab==='editor')loadEditorSettings()}
+
+        function loadEditorSettings(){document.getElementById('editSiteName').value=getSetting('siteName','МастерНаЧас');document.getElementById('editCity').value=getSetting('city','САМАРА');document.getElementById('editPhone').value=getSetting('phone','8 (923) 138-47-98');document.getElementById('editHeroTitle').value=getSetting('heroTitle','Мастер на час в Самаре');document.getElementById('editHeroSub').value=getSetting('heroSub','цена зависит от сложности');document.getElementById('editHeroDesc').value=getSetting('heroDesc','Сантехник • Электрик • Сборка мебели • Мелкий ремонт');document.getElementById('editPlumberSimple').value=getSetting('plumberSimple','500-1500');document.getElementById('editElectricSimple').value=getSetting('electricSimple','500-1200')}
+        function saveSettings(){setSetting('siteName',document.getElementById('editSiteName').value);setSetting('city',document.getElementById('editCity').value);setSetting('phone',document.getElementById('editPhone').value);setSetting('heroTitle',document.getElementById('editHeroTitle').value);setSetting('heroSub',document.getElementById('editHeroSub').value);setSetting('heroDesc',document.getElementById('editHeroDesc').value);setSetting('plumberSimple',document.getElementById('editPlumberSimple').value);setSetting('electricSimple',document.getElementById('editElectricSimple').value);showNotif('💾 Настройки сохранены!')}
+        function applySettings(){saveSettings();applySettingsToPage();services[0].prices.simple=getSetting('plumberSimple','500-1500');services[1].prices.simple=getSetting('electricSimple','500-1200');renderServices();showNotif('🔄 Изменения применены!')}
+
+        function refreshOrders(){const orders=JSON.parse(localStorage.getItem('mo')||'[]');const sn={plumber:'Сантехник',electrician:'Электрик',handyman:'Разнорабочий',assembler:'Сборщик мебели'};const search=document.getElementById('searchOrder')?.value.toLowerCase()||'';const filter=document.getElementById('filterStatus')?.value||'all';let filtered=orders.filter(o=>{const matchSearch=!search||(o.num+o.name+o.phone+o.address+sn[o.service]).toLowerCase().includes(search);const matchFilter=filter==='all'||o.status===filter;return matchSearch&&matchFilter});const c=document.getElementById('oc');if(!filtered.length){c.innerHTML='<p style="text-align:center;padding:40px;color:#94a3b8">📭 Нет заказов</p>';return}c.innerHTML=filtered.map(o=>{let sc='status-new',st='Новый';if(o.status==='progress'){sc='status-progress';st='В работе'}if(o.status==='done'){sc='status-done';st='Выполнен'}return`<div class="order-card-admin"><div class="order-id">${o.num}</div><div class="order-meta"><div class="order-meta-item"><strong>Дата</strong>${o.ts}</div><div class="order-meta-item"><strong>Услуга</strong>${sn[o.service]}</div><div class="order-meta-item"><strong>Клиент</strong>${o.name}</div><div class="order-meta-item"><strong>Телефон</strong><a href="tel:${o.phone}">${o.phone}</a></div><div class="order-meta-item"><strong>Адрес</strong>${o.address}</div><div class="order-meta-item"><strong>Визит</strong>${o.date} (${o.time})</div><div class="order-meta-item"><strong>Цена</strong>${o.price}₽</div>${o.desc?`<div class="order-meta-item"><strong>Описание</strong>${o.desc}</div>`:''}</div><span class="order-status-badge ${sc}">${st}</span><div class="order-actions"><button class="btn btn-primary btn-xs" onclick="cs('${o.id}','progress')">▶️</button><button class="btn btn-xs" style="background:#10b981;color:#fff" onclick="cs('${o.id}','done')">✅</button><button class="btn btn-xs" style="background:#ef4444;color:#fff" onclick="del('${o.id}')">🗑️</button></div></div>`}).join('')}
+        document.getElementById('searchOrder')?.addEventListener('input',refreshOrders);
+        document.getElementById('filterStatus')?.addEventListener('change',refreshOrders);
+
+        function cs(id,s){const orders=JSON.parse(localStorage.getItem('mo')||'[]');const o=orders.find(o=>o.id==id);if(o){o.status=s;localStorage.setItem('mo',JSON.stringify(orders));refreshOrders()}}
+        function del(id){if(!confirm('Удалить заказ?'))return;let orders=JSON.parse(localStorage.getItem('mo')||'[]');orders=orders.filter(o=>o.id!=id);localStorage.setItem('mo',JSON.stringify(orders));refreshOrders()}
+        function clearOrders(){if(!confirm('Удалить ВСЕ заказы?'))return;localStorage.removeItem('mo');refreshOrders()}
+        function exportOrders(){const orders=JSON.parse(localStorage.getItem('mo')||'[]');if(!orders.length){alert('Нет заказов');return}let csv='Номер;Дата;Услуга;Клиент;Телефон;Адрес;Визит;Цена;Статус\n';orders.forEach(o=>{csv+=o.num+';'+o.ts+';'+o.service+';'+o.name+';'+o.phone+';'+o.address+';'+o.date+';'+o.price+';'+o.status+'\n'});const b=new Blob(['\uFEFF'+csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='orders.csv';a.click()}
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal('sm');closeModal('lm');closeModal('profile-modal');closeAdmin()}});
+        document.getElementById('lpass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin()});
+        document.getElementById('rpass2').addEventListener('keydown',function(e){if(e.key==='Enter')doReg()});
+        renderServices();
+    </script>
+</body>
+</html>
